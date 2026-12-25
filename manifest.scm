@@ -1,1 +1,1 @@
-(specifications->manifest '("rust" "rust-cargo" "gcc-toolchain"))
+(specifications->manifest '("rust" "rust:cargo" "gcc-toolchain"))
