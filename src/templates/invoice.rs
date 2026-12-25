@@ -59,14 +59,11 @@ fn draw_header(
         350,
         720,
         &format!(
-            "{} {}",
+            "{} {:04}-{:02}-{:02}",
             translation.date_label,
-            format!(
-                "{:04}-{:02}-{:02}",
-                order.created_at.year(),
-                order.created_at.month(),
-                order.created_at.day()
-            )
+            order.created_at.year(),
+            order.created_at.month(),
+            order.created_at.day()
         ),
         pdf_properties.font_size_body,
         fonts,
@@ -121,28 +118,28 @@ fn draw_items_at(
         fonts,
     ));
     ops.extend(draw_bold_text(
-        UNIT_PRICE_X - 0,
+        UNIT_PRICE_X,
         current_y + 5,
         &translation.unit_price_header,
         pdf_properties.font_size_label,
         fonts,
     ));
     ops.extend(draw_bold_text(
-        DISCOUNT_X - 0,
+        DISCOUNT_X,
         current_y + 5,
         &translation.discount_label,
         pdf_properties.font_size_label,
         fonts,
     ));
     ops.extend(draw_bold_text(
-        TAX_X - 0,
+        TAX_X,
         current_y + 5,
         &translation.tax_label,
         pdf_properties.font_size_label,
         fonts,
     ));
     ops.extend(draw_bold_text(
-        TOTAL_X - 0,
+        TOTAL_X,
         current_y + 5,
         &translation.total_label,
         pdf_properties.font_size_label,

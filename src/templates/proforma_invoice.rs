@@ -59,14 +59,11 @@ fn draw_header(
         350,
         720,
         &format!(
-            "{} {}",
+            "{} {:04}-{:02}-{:02}",
             translation.date_label,
-            format!(
-                "{:04}-{:02}-{:02}",
-                order.created_at.year(),
-                order.created_at.month(),
-                order.created_at.day()
-            )
+            order.created_at.year(),
+            order.created_at.month(),
+            order.created_at.day()
         ),
         pdf_properties.font_size_body,
         fonts,
@@ -230,7 +227,7 @@ fn draw_items_at(
         (&translation.subtotal_label, order.subtotal),
         (&translation.shipping_label, order.shipping_total),
         (&translation.tax_label, order.tax_total),
-        (&estimated_total_label, order.total),
+        (estimated_total_label, order.total),
     ];
 
     for (label, amount) in totals {

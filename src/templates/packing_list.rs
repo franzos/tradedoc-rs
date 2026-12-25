@@ -58,14 +58,11 @@ fn draw_header(
         350,
         720,
         &format!(
-            "{} {}",
+            "{} {:04}-{:02}-{:02}",
             translation.date_label,
-            format!(
-                "{:04}-{:02}-{:02}",
-                order.created_at.year(),
-                order.created_at.month(),
-                order.created_at.day()
-            )
+            order.created_at.year(),
+            order.created_at.month(),
+            order.created_at.day()
         ),
         pdf_properties.font_size_body,
         fonts,

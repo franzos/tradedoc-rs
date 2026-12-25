@@ -181,11 +181,8 @@ pub fn draw_text(x: i32, y: i32, text: &str, font_size: f32, fonts: &FontBundle)
         let (font_id, text_to_write) = match segment.script {
             Script::Thai => (fonts.normal.clone(), segment.text),
             Script::Latin | Script::Common | _ => {
-                if fonts.normal_fallback.is_some() {
-                    (
-                        fonts.normal_fallback.as_ref().unwrap().clone(),
-                        segment.text,
-                    )
+                if let Some(fallback) = &fonts.normal_fallback {
+                    (fallback.clone(), segment.text)
                 } else {
                     (fonts.normal.clone(), segment.text)
                 }
@@ -219,8 +216,8 @@ pub fn draw_bold_text(x: i32, y: i32, text: &str, font_size: f32, fonts: &FontBu
         let (font_id, text_to_write) = match segment.script {
             Script::Thai => (fonts.bold.clone(), segment.text),
             Script::Latin | Script::Common | _ => {
-                if fonts.bold_fallback.is_some() {
-                    (fonts.bold_fallback.as_ref().unwrap().clone(), segment.text)
+                if let Some(fallback) = &fonts.bold_fallback {
+                    (fallback.clone(), segment.text)
                 } else {
                     (fonts.bold.clone(), segment.text)
                 }
@@ -332,6 +329,7 @@ pub fn load_fonts(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn draw_address(
     pdf_properties: &DocumentPropertiesDefault,
     translation: &Dictionary,

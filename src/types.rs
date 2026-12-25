@@ -1,7 +1,8 @@
 use rust_decimal::Decimal;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Language {
+    #[default]
     English,
     German,
     French,
@@ -12,6 +13,7 @@ pub enum Language {
 }
 
 impl Language {
+    #[allow(clippy::should_implement_trait)]
     pub fn from_str(s: &str) -> Option<Self> {
         match s.to_lowercase().as_str() {
             "en" | "english" => Some(Language::English),
@@ -47,12 +49,6 @@ impl Language {
             Language::Thai => "Thai",
             Language::Italian => "Italian",
         }
-    }
-}
-
-impl Default for Language {
-    fn default() -> Self {
-        Language::English
     }
 }
 

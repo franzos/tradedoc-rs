@@ -136,7 +136,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 match Language::from_str(&args[i + 1]) {
                     Some(lang) => language = lang,
                     None => {
-                        eprintln!("Error: Unsupported language '{}'. Supported: en, de, fr, es, pt, th, it", &args[i + 1]);
+                        eprintln!("Error: Unsupported language '{}'. Supported: en, de, fr, es, pt, th, it", args[i + 1]);
                         print_usage();
                         return Ok(());
                     }
